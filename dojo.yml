@@ -1,0 +1,9 @@
+id: internet-guvenligi
+name: İnternet Güvenliği Laboratuvarı
+type: hidden
+award:
+  emoji: 🔐
+image: pwncollege/challenge-simple
+modules:
+  - id: baslangic
+  - id: parola-guvenligi
