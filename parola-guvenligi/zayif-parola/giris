@@ -1,0 +1,23 @@
+#!/usr/bin/exec-suid -- /usr/local/bin/python -I
+
+import random
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+
+flag = open("/flag").read().strip()
+kelimeler = [k.strip() for k in open("/challenge/sozluk.txt") if k.strip()]
+parola = random.Random(flag + ":zayif-parola").choice(kelimeler)
+
+print("=== Sunucu Yönetim Paneli ===")
+print("Kullanıcı: yonetici")
+try:
+    deneme = input("Parola: ").strip()
+except EOFError:
+    deneme = ""
+
+if deneme == parola:
+    print()
+    print("Giriş başarılı! Flag'in:")
+    print(flag)
+else:
+    print("Hatalı parola.")

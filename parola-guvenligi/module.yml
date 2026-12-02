@@ -1,0 +1,8 @@
+name: Parola Güvenliği
+challenges:
+  - id: zayif-parola
+    name: Zayıf Parola
+  - id: md5-kirma
+    name: Özet (Hash) Kırma
+  - id: tuzlu-hash
+    name: Tuzlu Özet

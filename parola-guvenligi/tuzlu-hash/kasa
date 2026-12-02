@@ -1,0 +1,29 @@
+#!/usr/bin/exec-suid -- /usr/local/bin/python -I
+
+import hashlib
+import random
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+
+flag = open("/flag").read().strip()
+kelimeler = [k.strip() for k in open("/challenge/sozluk.txt") if k.strip()]
+rng = random.Random(flag + ":tuzlu-hash")
+parola = rng.choice(kelimeler)
+tuz = "".join(rng.choice("0123456789abcdef") for _ in range(16))
+ozet = hashlib.sha256((tuz + parola).encode()).hexdigest()
+
+print("=== Dijital Kasa v2 (tuzlu SHA-256) ===")
+print(f"Tuz  : {tuz}")
+print(f"Özet : {ozet}")
+print()
+try:
+    deneme = input("Parola: ").strip()
+except EOFError:
+    deneme = ""
+
+if deneme == parola:
+    print()
+    print("Kasa açıldı! Flag'in:")
+    print(flag)
+else:
+    print("Hatalı parola. Kasa kilitlendi.")

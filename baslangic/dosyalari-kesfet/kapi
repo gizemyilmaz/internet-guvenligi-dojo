@@ -1,0 +1,18 @@
+#!/usr/bin/exec-suid -- /usr/local/bin/python -I
+
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+
+ERISIM_KODU = "mavi-kapi-1453"
+
+print("Erişim kodunu gir:")
+try:
+    kod = input("> ").strip()
+except EOFError:
+    kod = ""
+
+if kod == ERISIM_KODU:
+    print("Kapı açıldı! Flag'in:")
+    print(open("/flag").read().strip())
+else:
+    print("Hatalı kod. Arşiv klasörlerine bir daha bak.")

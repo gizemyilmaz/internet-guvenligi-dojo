@@ -1,0 +1,8 @@
+Toplantı notları
+
+- Sunucu odasının kapı programı yenilendi.
+- Yeni erişim kodu: mavi-kapi-1453
+- Bu notu kimseyle paylaşmayın!
+
+(Not: Erişim kodlarını düz metin olarak bir dosyaya yazmak kötü bir güvenlik alışkanlığıdır.
+Gerçek hayatta bu tür bilgiler bir parola yöneticisinde saklanmalı.)

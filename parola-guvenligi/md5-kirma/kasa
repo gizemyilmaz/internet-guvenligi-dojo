@@ -1,0 +1,26 @@
+#!/usr/bin/exec-suid -- /usr/local/bin/python -I
+
+import hashlib
+import random
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+
+flag = open("/flag").read().strip()
+kelimeler = [k.strip() for k in open("/challenge/sozluk.txt") if k.strip()]
+parola = random.Random(flag + ":md5-kirma").choice(kelimeler)
+ozet = hashlib.md5(parola.encode()).hexdigest()
+
+print("=== Dijital Kasa ===")
+print(f"Yöneticinin parola özeti (MD5): {ozet}")
+print()
+try:
+    deneme = input("Parola: ").strip()
+except EOFError:
+    deneme = ""
+
+if deneme == parola:
+    print()
+    print("Kasa açıldı! Flag'in:")
+    print(flag)
+else:
+    print("Hatalı parola. Kasa kilitlendi.")

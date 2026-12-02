@@ -1,0 +1,6 @@
+name: "Başlangıç: Laboratuvarı Tanıyalım"
+challenges:
+  - id: ilk-adim
+    name: İlk Adım
+  - id: dosyalari-kesfet
+    name: Dosyaları Keşfet

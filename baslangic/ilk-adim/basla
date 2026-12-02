@@ -1,0 +1,15 @@
+#!/usr/bin/exec-suid -- /usr/local/bin/python -I
+
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+
+flag = open("/flag").read().strip()
+
+print("Tebrikler, ilk programını çalıştırdın!")
+print()
+print("Bu program yönetici (root) yetkisiyle çalışıyor. Bu yüzden normalde")
+print("senin okuyamadığın /flag dosyasını senin için okuyabildi.")
+print("Laboratuvardaki bütün görevler bu mantıkla çalışır.")
+print()
+print("Flag'in:")
+print(flag)
